@@ -3,7 +3,7 @@
  * Заполняются после публикации репозитория, сборки и макета.
  */
 export const PROJECT_LINKS = {
-  github: '',
+  github: 'https://github.com/umiks228/indie-games-showcase',
   netlify: 'https://indie-polka-showcase.netlify.app',
   figma: 'https://www.figma.com/design/cDY1VnvvUv359BaI5mTNYr',
   qa: '',

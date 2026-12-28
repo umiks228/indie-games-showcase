@@ -12,12 +12,12 @@
 | Что | Где | Статус |
 |---|---|---|
 | Живая сборка (Netlify) | [indie-polka-showcase.netlify.app](https://indie-polka-showcase.netlify.app) | ✅ опубликовано через Netlify CLI, сайт публичный |
-| Исходный код (GitHub) | — | ⏳ требует входа в аккаунт GitHub (код готов и закоммичен локально) |
+| Исходный код (GitHub) | [umiks228/indie-games-showcase](https://github.com/umiks228/indie-games-showcase) | ✅ публичный репозиторий, ветка `main`, чистая история коммитов |
 | Макет (Figma) | [Инди-полка — макет](https://www.figma.com/design/cDY1VnvvUv359BaI5mTNYr) | ✅ собран (для просмотра по ссылке включите доступ «Anyone with the link»); описание — [`docs/figma-spec.md`](docs/figma-spec.md) |
 | Отчёт по проверкам | [`docs/qa/`](docs/qa/) | ✅ готов |
 | Разбор библиотеки Steam | [`docs/steam-library.md`](docs/steam-library.md) | ✅ готов |
 
-Все внешние ссылки хранятся в одном месте — `src/data/links.js` (`github`, `netlify`, `figma`, `qa`): заполненные автоматически появляются в подвале сайта. Таблица выше обновляется вручную. Ссылка на GitHub появится после входа в аккаунт и первого `git push`.
+Все внешние ссылки хранятся в одном месте — `src/data/links.js` (`github`, `netlify`, `figma`, `qa`): заполненные автоматически появляются в подвале сайта. Таблица выше обновляется вручную. Ссылка `qa` появится, когда отчёты по проверкам будут опубликованы на GitHub Pages или в релизе — пока отчёты лежат в репозитории в папке [`docs/qa/`](docs/qa/) и [`qa/`](qa/).
 
 ---
 
@@ -304,13 +304,19 @@ netlify deploy --prod --dir=dist --message "Indie-polka: production deploy"
 - У команды Netlify по умолчанию включён показ проектов только после входа (`sso_login`), поэтому после создания сайта защита была снята отдельным запросом к API (`PUT /sites/{id}` с `sso_login: false`) — сейчас сайт открывается без авторизации (HTTP 200).
 - Проверка живого URL из Playwright: 8 карточек каталога, 8 строк таблицы, 4 отзыва, 7 фильтров, 0 ошибок консоли, 0 неудачных запросов, нет горизонтального скролла на 1440 и 360 px.
 
-### GitHub — ожидает входа
+### GitHub — выполнено
 
-Локальный репозиторий готов (`main`, коммиты с внятными сообщениями, `.gitignore` исключает `node_modules/`, `dist/`, `.netlify/`, логи и временные файлы). Осталось авторизоваться в GitHub (`gh auth login`) и выполнить:
+Публичный репозиторий: **https://github.com/umiks228/indie-games-showcase** (ветка `main`). История — два коммита: `feat: витрина «Инди-полка» — каталог, требования, отзывы и отчёты QA` и последующие `docs:`/`chore:` с публикацией и ссылками; в репозиторий попадают только исходники, `public/`, `docs/` и `qa/` (`.gitignore` исключает `node_modules/`, `dist/`, `.netlify/`, логи и временные файлы).
 
 ```bash
-gh repo create indie-games-showcase --public --source . --remote origin --push
+# первичная публикация
+git remote add origin https://github.com/umiks228/indie-games-showcase.git
+git push -u origin main
+# дальше
+git push
 ```
+
+Репозиторий создан через GitHub CLI (`gh auth login` → `gh repo create indie-games-showcase --public --source . --remote origin --push`), авторство коммитов — техническое (`Indie Polka <indie-polka@users.noreply.local>`), чтобы не подставлять чужой глобальный git-профиль.
 
 ---
 
@@ -323,7 +329,7 @@ gh repo create indie-games-showcase --public --source . --remote origin --push
 - **Данные** — срез от 28.12.2026; число отзывов и цены могли измениться. Для обновления используйте `npm run data:steam` и сверяйте `src/data/games.js`.
 - **21 запись** из 206 не отдала данные через Store API (приватные, удалённые или недоступные в регионе страницы) и в отбор не попала.
 - **PEAK** не имеет капсулы 616×353 в CDN, поэтому обложка вырезана из `library_hero.jpg` (1920×620) и масштабируется до 1024 px.
-- **GitHub** ожидает входа в аккаунт пользователя — см. раздел «Публикация». Netlify уже опубликован.
+- **Серверной части нет:** форма отзывов и фильтры работают на клиенте, поэтому отзывы не расшариваются между устройствами. Это осознанное ограничение учебного проекта.
 - **Мобильный Lighthouse** нестабилен на загруженной машине (см. примечание в разделе оптимизации).
 
 ---
@@ -356,9 +362,9 @@ gh repo create indie-games-showcase --public --source . --remote origin --push
 | Макет в Figma | [файл](https://www.figma.com/design/cDY1VnvvUv359BaI5mTNYr): Foundations, Components (21 компонент), Desktop 1440 + Mobile 360 | ✅ |
 | UX-проработка (состояния, пустые экраны, подсказки, доступность) | разделы «Что умеет сайт», «Доступность», «Figma и UX» | ✅ |
 | **Публикация и защита — 15 б.** | | |
-| Репозиторий GitHub с чистой историей | локальный репозиторий `main` готов; нужен вход в аккаунт GitHub и `git push` | ⏳ |
+| Репозиторий GitHub с чистой историей | **https://github.com/umiks228/indie-games-showcase** — публичный, ветка `main`, чистые коммиты | ✅ |
 | Живой деплой Netlify | **https://indie-polka-showcase.netlify.app** — опубликовано через Netlify CLI, проверено на живом URL | ✅ |
-| README со ссылками, стеком, чек-листом, ограничениями | этот файл | ✅ (осталось добавить ссылку на GitHub) |
+| README со ссылками, стеком, чек-листом, ограничениями | этот файл | ✅ |
 | Материалы для защиты | скриншоты, отчёты, `docs/steam-library.md`, `docs/figma-spec.md` | ✅ |
 
 ---
