@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Инди-полка — витрина независимых игр из библиотеки Steam</title>
+    <meta
+      name="description"
+      content="«Инди-полка» — витрина восьми независимых игр из личной библиотеки Steam: карточки релизов, таблица системных требований и форма отзыва."
+    />
+    <meta name="author" content="Учебный проект, тема 18" />
+    <meta name="theme-color" content="#F4EFE3" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph / соцсети -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:title" content="Инди-полка — витрина независимых игр" />
+    <meta
+      property="og:description"
+      content="Восемь независимых игр из личной библиотеки Steam: карточки релизов, системные требования и отзывы."
+    />
+    <meta property="og:image" content="/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Шрифты хостятся локально; предзагружаем только кириллические сабсеты -->
+    <link rel="preload" href="/fonts/unbounded-cyr.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/golos-text-cyr.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="padding: 24px; font-family: sans-serif">
+        Для работы «Инди-полки» нужен JavaScript: включите его в настройках браузера и обновите страницу.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

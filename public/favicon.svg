@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Инди-полка">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#D9FF43" stroke="#141414" stroke-width="4"/>
+  <path d="M32 11l5.6 13.4L51 30l-13.4 5.6L32 49l-5.6-13.4L13 30l13.4-5.6L32 11z" fill="#FF5B2E" stroke="#141414" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="32" cy="30" r="4.5" fill="#141414"/>
+</svg>

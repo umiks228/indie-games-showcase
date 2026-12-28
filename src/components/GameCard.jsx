@@ -1,0 +1,64 @@
+import { ArrowUpRight } from 'lucide-react';
+import { GameImage } from './GameImage.jsx';
+import { formatReviews } from '../utils/format.js';
+
+export function GameCard({ game, onOpen }) {
+  return (
+    <article className="card-sticker group flex h-full flex-col overflow-hidden hover:-translate-y-1 hover:shadow-sticker-lg">
+      <div className="relative shrink-0">
+        <GameImage
+          game={game}
+          sizes="(min-width: 1280px) 300px, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw"
+          className="aspect-[616/353] w-full border-b-2 border-ink object-cover"
+        />
+        <span className="absolute left-3 top-3 rounded-full border-2 border-ink bg-acid px-2.5 py-1 font-mono text-[0.62rem] font-bold uppercase leading-none tracking-wider">
+          {game.genreLabel}
+        </span>
+        <span className="absolute right-3 top-3 rounded-full border-2 border-ink bg-ink px-2.5 py-1 font-mono text-[0.62rem] font-bold leading-none tracking-wider text-paper">
+          {game.releaseYear}
+        </span>
+      </div>
+
+      <div className="flex flex-1 flex-col p-4 sm:p-5">
+        <h3 className="font-display text-lg font-bold leading-tight">{game.title}</h3>
+        <p className="mt-1.5 font-mono text-[0.66rem] uppercase leading-snug tracking-wider text-muted">
+          {game.developer}
+        </p>
+
+        <p className="mt-3 text-sm leading-relaxed text-ink/80">{game.pitch}</p>
+
+        <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={`Жанры: ${game.genres.join(', ')}`}>
+          {game.genres.map((genre) => (
+            <li
+              key={genre}
+              className="rounded-md border border-ink/25 bg-paper px-2 py-0.5 text-xs font-medium leading-snug"
+            >
+              {genre}
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-auto pt-5">
+          <div className="flex items-end justify-between gap-3 border-t-2 border-dashed border-ink/20 pt-4">
+            <div>
+              <p className="font-display text-base font-bold leading-none">{game.price}</p>
+              <p className="mt-1.5 font-mono text-[0.6rem] uppercase leading-snug tracking-wider text-muted">
+                в Steam · {formatReviews(game.steamReviews)} отзывов
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onOpen(game.id)}
+              className="inline-flex min-h-[2.5rem] shrink-0 items-center justify-center gap-1.5 rounded-full border-2 border-ink bg-ink px-4 py-2 text-xs font-bold leading-none text-paper transition-colors hover:bg-cobalt focus-visible:outline-cobalt"
+              aria-haspopup="dialog"
+              aria-label={`Подробнее об игре ${game.title}`}
+            >
+              Подробнее
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}

@@ -1,0 +1,43 @@
+{
+  "name": "indie-games-showcase",
+  "private": true,
+  "version": "1.0.0",
+  "description": "«Инди-полка» — витрина независимых инди-игр из личной библиотеки Steam. Учебный проект, тема 18.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "data:steam": "node scripts/build-games-data.mjs"
+  },
+  "keywords": [
+    "indie-games",
+    "react",
+    "vite",
+    "tailwindcss",
+    "project-work"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "browserslist": [
+    "> 0.4%",
+    "last 2 versions",
+    "Firefox ESR",
+    "not dead",
+    "not op_mini all"
+  ],
+  "dependencies": {
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.4.0",
+    "autoprefixer": "^10.7.1",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^3.4.19",
+    "vite": "^8.4.6"
+  }
+}

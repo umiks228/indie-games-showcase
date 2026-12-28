@@ -1,0 +1,53 @@
+{
+  "global": {
+    "color": {
+      "paper": { "value": "#F4EFE3", "type": "color", "description": "Фон страницы, «бумага»" },
+      "card": { "value": "#FBF8F0", "type": "color", "description": "Фон карточек-стикеров" },
+      "ink": { "value": "#141414", "type": "color", "description": "Основной текст, обводки, тёмные секции" },
+      "ink-soft": { "value": "#5D584E", "type": "color", "description": "Вторичный текст (muted)" },
+      "acid": { "value": "#D9FF43", "type": "color", "description": "Кислотный акцент, активные состояния" },
+      "tangerine": { "value": "#FF5B2E", "type": "color", "description": "Оранжевый акцент, звёзды, бейджи" },
+      "cobalt": { "value": "#2B46F0", "type": "color", "description": "Фокус-обводка, hover кнопок" },
+      "lilac": { "value": "#C9B8FF", "type": "color", "description": "Аватары отзывов" },
+      "error": { "value": "#B3261E", "type": "color", "description": "Текст ошибок формы" },
+      "error-bg": { "value": "#FFF3F1", "type": "color", "description": "Фон невалидного поля" },
+      "surface-dark": { "value": "#1B1B1B", "type": "color", "description": "Фон таблицы требований" }
+    },
+    "fontFamilies": {
+      "display": { "value": "Unbounded", "type": "fontFamilies" },
+      "body": { "value": "Golos Text", "type": "fontFamilies" },
+      "mono": { "value": "JetBrains Mono", "type": "fontFamilies" }
+    },
+    "fontSizes": {
+      "hero": { "value": "clamp(2.1rem, 6.2vw + 0.6rem, 5.5rem)", "type": "fontSizes", "description": "H1, Unbounded 800, line-height 0.96, letter-spacing -0.03em" },
+      "h2": { "value": "clamp(1.65rem, 2.6vw + 0.7rem, 3.1rem)", "type": "fontSizes", "description": "Заголовки секций, Unbounded 800, line-height 1.04" },
+      "h3": { "value": "clamp(1.15rem, 0.9vw + 0.85rem, 1.6rem)", "type": "fontSizes" },
+      "lead": { "value": "clamp(1rem, 0.55vw + 0.86rem, 1.3rem)", "type": "fontSizes" },
+      "body": { "value": "1rem", "type": "fontSizes" },
+      "small": { "value": "0.875rem", "type": "fontSizes" },
+      "kicker": { "value": "0.7rem", "type": "fontSizes", "description": "JetBrains Mono 600, uppercase, tracking 0.18em" }
+    },
+    "spacing": {
+      "xs": { "value": "0.25rem", "type": "spacing" },
+      "sm": { "value": "0.5rem", "type": "spacing" },
+      "md": { "value": "1rem", "type": "spacing" },
+      "lg": { "value": "1.5rem", "type": "spacing" },
+      "xl": { "value": "2rem", "type": "spacing" },
+      "section": { "value": "3.5rem", "type": "spacing", "description": "Вертикальные отступы секций на мобильном; 5rem на md+" },
+      "shell": { "value": "1rem", "type": "spacing", "description": "Боковые поля контейнера: 16 / 24 / 40 px (sm / lg)" }
+    },
+    "borderRadius": {
+      "pill": { "value": "9999px", "type": "borderRadius" },
+      "card": { "value": "1rem", "type": "borderRadius" },
+      "sheet": { "value": "1.5rem", "type": "borderRadius" }
+    },
+    "borderWidths": {
+      "sticker": { "value": "2px", "type": "borderWidths", "description": "Обводка карточек, кнопок, полей" }
+    },
+    "boxShadow": {
+      "sticker": { "value": { "x": "4px", "y": "4px", "blur": "0", "spread": "0", "color": "#141414", "type": "boxShadow" } },
+      "sticker-lg": { "value": { "x": "7px", "y": "7px", "blur": "0", "spread": "0", "color": "#141414", "type": "boxShadow" } },
+      "sticker-acid": { "value": { "x": "5px", "y": "5px", "blur": "0", "spread": "0", "color": "#D9FF43", "type": "boxShadow" } }
+    }
+  }
+}
