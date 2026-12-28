@@ -4,8 +4,8 @@
  */
 export const PROJECT_LINKS = {
   github: '',
-  netlify: '',
-  figma: '',
+  netlify: 'https://indie-polka-showcase.netlify.app',
+  figma: 'https://www.figma.com/design/cDY1VnvvUv359BaI5mTNYr',
   qa: '',
 };
 

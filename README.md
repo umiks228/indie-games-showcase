@@ -11,13 +11,13 @@
 
 | Что | Где | Статус |
 |---|---|---|
-| Живая сборка (Netlify) | — | ⏳ требует входа в аккаунт Netlify |
-| Исходный код (GitHub) | — | ⏳ требует входа в аккаунт GitHub |
-| Макет (Figma) | — | ⏳ требует OAuth-входа в Figma; спецификация и токены готовы: [`docs/figma-spec.md`](docs/figma-spec.md), [`docs/figma/design-tokens.json`](docs/figma/design-tokens.json) |
+| Живая сборка (Netlify) | [indie-polka-showcase.netlify.app](https://indie-polka-showcase.netlify.app) | ✅ опубликовано через Netlify CLI, сайт публичный |
+| Исходный код (GitHub) | — | ⏳ требует входа в аккаунт GitHub (код готов и закоммичен локально) |
+| Макет (Figma) | [Инди-полка — макет](https://www.figma.com/design/cDY1VnvvUv359BaI5mTNYr) | ✅ собран (для просмотра по ссылке включите доступ «Anyone with the link»); описание — [`docs/figma-spec.md`](docs/figma-spec.md) |
 | Отчёт по проверкам | [`docs/qa/`](docs/qa/) | ✅ готов |
 | Разбор библиотеки Steam | [`docs/steam-library.md`](docs/steam-library.md) | ✅ готов |
 
-Когда появятся ссылки, они вписываются в одном месте — `src/data/links.js` (`github`, `netlify`, `figma`, `qa`) — и сразу появляются в подвале сайта; эта таблица обновляется вручную.
+Все внешние ссылки хранятся в одном месте — `src/data/links.js` (`github`, `netlify`, `figma`, `qa`): заполненные автоматически появляются в подвале сайта. Таблица выше обновляется вручную. Ссылка на GitHub появится после входа в аккаунт и первого `git push`.
 
 ---
 
@@ -264,10 +264,14 @@ python scripts/prepare-images.py # пересобрать обложки (Python
 
 ## Figma и UX
 
-- Подробная спецификация макета: [`docs/figma-spec.md`](docs/figma-spec.md) — страницы файла, палитра с контрастами, типографика, сетка, структура всех секций, компоненты и состояния, пошаговый перенос.
-- Токены для плагина Tokens Studio: [`docs/figma/design-tokens.json`](docs/figma/design-tokens.json).
-- UX-решения: один экран — одна задача; каталог отвечает на вопрос «что это за игра», таблица — «пойдёт ли на моём ноутбуке», форма — «что я об этом думаю». Фильтры не прячутся в дропдауны, у каждого жанра виден счётчик, сброс всегда на виду. Пустое состояние и экран успеха подсказывают следующий шаг. Тексты ошибок говорят, что именно не так и как исправить («Ещё 13 символов — и отзыв можно отправлять»).
-- ⏳ Сам файл Figma не создан: MCP-сервер Figma требует OAuth-входа (`figma needs authentication`). После входа макет собирается по спецификации или автоматически.
+- **Файл макета:** [Инди-полка — витрина инди-игр](https://www.figma.com/design/cDY1VnvvUv359BaI5mTNYr). Собран через официальный Figma MCP (`figma.use_figma`), а не вручную. В файле три страницы (лимит плана Starter):
+  - `01 · Foundations` — палитра (10 цветов с HEX и назначением), шкала шрифтов Unbounded / Golos Text / JetBrains Mono, образцы поверхностей и жёстких теней, брейкпоинты; созданы paint styles и text styles (`Инди-полка / *`).
+  - `02 · Components` — 21 Figma-компонент: `Button` (primary / acid / outline / ghost-light), `GenreChip` (Default / Active), `Badge` (Genre / Year / Demo / Metacritic), `GameCard`, `Field` (default / focus / invalid с текстом ошибки), `StarRating`, `ReviewCard`, строка таблицы требований.
+  - `03 · Экраны` — полная страница **Desktop 1440** (высота 4694 px: инфо-строка, шапка, hero с коллажем и статистикой, бегущая строка, каталог с фильтрами и 8 карточками, тёмная секция требований, форма + 4 отзыва, подвал) и рядом **Mobile 360** (высота 10 250 px: одноколоночные hero, каталог, таблица-карточки требований, форма и отзывы, подвал).
+  - Превью страниц лежат в `docs/figma/preview-*.png`, токены для Tokens Studio — в [`docs/figma/design-tokens.json`](docs/figma/design-tokens.json).
+- **Спецификация** [`docs/figma-spec.md`](docs/figma-spec.md): контрасты, типографика, сетка, анатомия компонентов и состояний, как расширить файл.
+- **UX-решения:** один экран — одна задача; каталог отвечает на вопрос «что это за игра», таблица — «пойдёт ли на моём ноутбуке», форма — «что я об этом думаю». Фильтры не прячутся в дропдауны, у каждого жанра виден счётчик, сброс всегда на виду. Пустое состояние и экран успеха подсказывают следующий шаг. Тексты ошибок говорят, что именно не так и как исправить («Ещё 13 символов — и отзыв можно отправлять»).
+- **Ограничение:** на плане Figma Starter доступно 3 страницы и лимит вызовов MCP, поэтому отдельной страницы `States` нет — состояния полей и кнопок показаны на странице компонентов, а модальное окно и мобильное меню описаны в спецификации. В мобильном фрейме коллаж в hero собран вертикально (на сайте карточки наклонены и перекрываются). Ссылка для преподавателя откроется после включения доступа «Anyone with the link can view» в меню Share.
 
 ---
 
@@ -286,13 +290,27 @@ git push -u origin main
 
 `.gitignore` исключает `node_modules/`, `dist/`, логи и временные файлы; в репозиторий попадают только исходники, `public/`, `docs/` и `qa/`.
 
-### Netlify
+### Netlify — выполнено
 
-1. New site → Import from Git → выбрать репозиторий.
-2. Build command `npm run build`, publish directory `dist`, Node 22 — то же самое уже описано в `netlify.toml`.
-3. После деплоя вписать URL в `src/data/links.js` → `netlify` и в таблицу ссылок выше.
+Сайт опубликован: **https://indie-polka-showcase.netlify.app** (панель проекта — https://app.netlify.com/projects/indie-polka-showcase, ID `cc154734-5adb-4194-ba58-b1f9868e8633`).
 
-Без входа в аккаунты GitHub и Netlify эти шаги не выполнены — в окружении не было ни `gh`, ни `netlify` CLI, ни сохранённых токенов.
+```bash
+npm run build
+netlify deploy --prod --dir=dist --message "Indie-polka: production deploy"
+```
+
+- Сборка — `npm run build` → `dist`, Node 22, кеш-заголовки и security-заголовки описаны в `netlify.toml` (проверено на живом URL: `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security`).
+- Деплой выполнен из локальной сборки через Netlify CLI (`netlify login` → `netlify sites:create --name indie-polka-showcase` → `netlify deploy --prod`). Когда появится репозиторий GitHub, проект можно подключить к нему в панели (Project configuration → Build & deploy → Link repository) — тогда каждый `git push` будет запускать сборку на Netlify автоматически.
+- У команды Netlify по умолчанию включён показ проектов только после входа (`sso_login`), поэтому после создания сайта защита была снята отдельным запросом к API (`PUT /sites/{id}` с `sso_login: false`) — сейчас сайт открывается без авторизации (HTTP 200).
+- Проверка живого URL из Playwright: 8 карточек каталога, 8 строк таблицы, 4 отзыва, 7 фильтров, 0 ошибок консоли, 0 неудачных запросов, нет горизонтального скролла на 1440 и 360 px.
+
+### GitHub — ожидает входа
+
+Локальный репозиторий готов (`main`, коммиты с внятными сообщениями, `.gitignore` исключает `node_modules/`, `dist/`, `.netlify/`, логи и временные файлы). Осталось авторизоваться в GitHub (`gh auth login`) и выполнить:
+
+```bash
+gh repo create indie-games-showcase --public --source . --remote origin --push
+```
 
 ---
 
@@ -305,7 +323,7 @@ git push -u origin main
 - **Данные** — срез от 28.12.2026; число отзывов и цены могли измениться. Для обновления используйте `npm run data:steam` и сверяйте `src/data/games.js`.
 - **21 запись** из 206 не отдала данные через Store API (приватные, удалённые или недоступные в регионе страницы) и в отбор не попала.
 - **PEAK** не имеет капсулы 616×353 в CDN, поэтому обложка вырезана из `library_hero.jpg` (1920×620) и масштабируется до 1024 px.
-- **Figma, GitHub, Netlify** ожидают действий пользователя (вход/токены) — см. раздел «Ссылки проекта».
+- **GitHub** ожидает входа в аккаунт пользователя — см. раздел «Публикация». Netlify уже опубликован.
 - **Мобильный Lighthouse** нестабилен на загруженной машине (см. примечание в разделе оптимизации).
 
 ---
@@ -335,12 +353,12 @@ git push -u origin main
 | Код-сплиттинг, кеш-заголовки | `vite.config.js`, `netlify.toml` | ✅ |
 | Нет CLS и горизонтального скролла | CLS 0 / 0.002, замеры на 4 ширинах | ✅ |
 | **Figma и UX — 15 б.** | | |
-| Макет в Figma | `docs/figma-spec.md` + `design-tokens.json` | ⏳ нужен вход в Figma |
+| Макет в Figma | [файл](https://www.figma.com/design/cDY1VnvvUv359BaI5mTNYr): Foundations, Components (21 компонент), Desktop 1440 + Mobile 360 | ✅ |
 | UX-проработка (состояния, пустые экраны, подсказки, доступность) | разделы «Что умеет сайт», «Доступность», «Figma и UX» | ✅ |
 | **Публикация и защита — 15 б.** | | |
-| Репозиторий GitHub с чистой историей | подготовлен `.gitignore`; нужен аккаунт GitHub | ⏳ |
-| Живой деплой Netlify | `netlify.toml` готов; нужен аккаунт Netlify | ⏳ |
-| README со ссылками, стеком, чек-листом, ограничениями | этот файл | ✅ (ссылки — после публикации) |
+| Репозиторий GitHub с чистой историей | локальный репозиторий `main` готов; нужен вход в аккаунт GitHub и `git push` | ⏳ |
+| Живой деплой Netlify | **https://indie-polka-showcase.netlify.app** — опубликовано через Netlify CLI, проверено на живом URL | ✅ |
+| README со ссылками, стеком, чек-листом, ограничениями | этот файл | ✅ (осталось добавить ссылку на GitHub) |
 | Материалы для защиты | скриншоты, отчёты, `docs/steam-library.md`, `docs/figma-spec.md` | ✅ |
 
 ---
