@@ -29,10 +29,14 @@ const check = (name, cond, extra = '') => {
   // Поиск
   await page.getByRole('button', { name: /^Все/ }).click();
   await page.locator('#catalog-search').fill('firewatch');
+  // Поиск использует useDeferredValue: дожидаемся, пока React применит отложенное значение.
+  await page.waitForFunction(() => document.querySelectorAll('#catalog article').length === 1);
   check('поиск «firewatch» → 1 карточка', (await cards.count()) === 1, String(await cards.count()));
   await page.locator('#catalog-search').fill('zzzz');
+  await page.waitForFunction(() => document.querySelectorAll('#catalog article').length === 0);
   check('пустое состояние поиска', await page.getByText('Ничего не нашлось').isVisible());
   await page.getByRole('button', { name: 'Сбросить фильтры' }).last().click();
+  await page.waitForFunction(() => document.querySelectorAll('#catalog article').length === 8);
   check('сброс фильтров → снова 8', (await cards.count()) === 8, String(await cards.count()));
 
   // Сортировка

@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/inline-css.mjs",
     "preview": "vite preview",
     "data:steam": "node scripts/build-games-data.mjs"
   },
