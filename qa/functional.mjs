@@ -18,6 +18,10 @@ const check = (name, cond, extra = '') => {
   await page.goto(URL, { waitUntil: 'networkidle' });
 
   const cards = page.locator('#catalog article');
+  // Нижние секции монтируются при приближении к вьюпорту (LazySection), поэтому сначала
+  // прокручиваем к каталогу — как это делает пользователь.
+  await page.locator('#catalog').scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => document.querySelectorAll('#catalog article').length === 8);
   check('каталог: 8 карточек', (await cards.count()) === 8, String(await cards.count()));
 
   // Фильтр по жанру
@@ -73,7 +77,9 @@ const check = (name, cond, extra = '') => {
   await page.mouse.click(10, 10);
   check('клик по подложке закрывает модалку', (await page.getByRole('dialog').count()) === 0);
 
-  // Требования: переключение режима
+  // Требования: переключение режима (секция монтируется при прокрутке)
+  await page.locator('#requirements').scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => document.querySelectorAll('#requirements tbody tr').length === 8);
   const table = page.locator('#requirements table');
   const minText = await table.innerText();
   await page.getByRole('button', { name: 'Рекомендуемые' }).click();
@@ -86,6 +92,7 @@ const check = (name, cond, extra = '') => {
 
   // Форма: пустая отправка
   await page.locator('#reviews').scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => !!document.querySelector('#reviews form'));
   await page.getByRole('button', { name: 'Опубликовать отзыв' }).click();
   const errorList = page.locator('#reviews .field-error');
   check('форма: пустая отправка → 6 ошибок', (await errorList.count()) === 6, String(await errorList.count()));
@@ -123,8 +130,10 @@ const check = (name, cond, extra = '') => {
   check('список: счётчик 5 отзывов', (await page.locator('#reviews').innerText()).toLowerCase().includes('5 отзывов'));
   check('localStorage: отзыв сохранён', await page.evaluate(() => JSON.parse(localStorage.getItem('indie-polka:reviews:v1') || '[]').length === 5));
 
-  // Перезагрузка — отзыв на месте
+  // Перезагрузка — отзыв на месте (после перезагрузки секция отзывов снова монтируется при прокрутке)
   await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('#reviews').scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => document.querySelectorAll('#reviews ul li article').length >= 5);
   check('после перезагрузки отзыв сохранился', (await page.locator('#reviews ul li article').first().innerText()).includes('Тестовый Пользователь'));
 
   check('нет ошибок в консоли', errors.length === 0, errors.slice(0, 3).join(' | '));
@@ -147,6 +156,7 @@ const check = (name, cond, extra = '') => {
   check('Escape закрывает меню', (await page.locator('#mobile-menu').count()) === 0);
   await burger.click();
   await page.locator('#mobile-menu').getByRole('link', { name: /Требования/ }).click();
+  await page.waitForFunction(() => !!document.querySelector('#requirements table'));
   await page.waitForTimeout(3000);
   check('переход из меню закрывает его', (await page.locator('#mobile-menu').count()) === 0);
   const top = await page.evaluate(() => document.querySelector('#requirements').getBoundingClientRect().top);

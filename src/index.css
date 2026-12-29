@@ -78,17 +78,6 @@
     @apply bg-acid text-ink;
   }
 
-  h1,
-  h2,
-  h3,
-  h4 {
-    text-wrap: balance;
-  }
-
-  p {
-    text-wrap: pretty;
-  }
-
   :focus-visible {
     outline: 3px solid theme('colors.cobalt');
     outline-offset: 3px;
@@ -450,6 +439,76 @@ input[type='search']::-webkit-search-decoration {
 
   .marquee-track [aria-hidden='true'] {
     display: none;
+  }
+}
+
+/* ── Отложенный рендер секций ниже первого экрана ─────────────────────────────
+   Каталог, требования, отзывы и подвал монтирует LazySection, когда слот подходит
+   к вьюпорту (см. src/components/LazySection.jsx). До этого в DOM только заглушка
+   .lazy-slot с тем же id — она держит примерно ту же высоту, что и реальная секция,
+   чтобы полоса прокрутки и якорные ссылки не прыгали до монтирования.
+   content-visibility для самих секций сознательно не используется: он создаёт
+   containing block и stacking context, из-за чего fixed-модалка внутри #catalog
+   перестаёт перекрывать sticky-шапку и позиционируется от секции, а не от окна. */
+.lazy-slot {
+  min-height: 720px;
+}
+
+.lazy-slot-marquee {
+  min-height: 56px;
+}
+
+@media (min-width: 768px) {
+  .lazy-slot-marquee {
+    min-height: 60px;
+  }
+}
+
+#catalog.lazy-slot {
+  min-height: 4600px;
+}
+
+#requirements.lazy-slot {
+  min-height: 3500px;
+}
+
+#reviews.lazy-slot {
+  min-height: 2400px;
+}
+
+@media (min-width: 768px) {
+  .lazy-slot {
+    min-height: 410px;
+  }
+
+  #catalog.lazy-slot {
+    min-height: 2550px;
+  }
+
+  #requirements.lazy-slot {
+    min-height: 3390px;
+  }
+
+  #reviews.lazy-slot {
+    min-height: 2150px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lazy-slot {
+    min-height: 354px;
+  }
+
+  #catalog.lazy-slot {
+    min-height: 1540px;
+  }
+
+  #requirements.lazy-slot {
+    min-height: 1307px;
+  }
+
+  #reviews.lazy-slot {
+    min-height: 1353px;
   }
 }
 
